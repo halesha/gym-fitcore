@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FitCore - Professional fitness and personal training services. Transform your body with expert trainers, science-backed programs, and world-class facilities.">
+    <meta name="keywords" content="fitness, gym, personal training, workout, health, nutrition">
+    <meta name="author" content="FitCore">
+    <meta property="og:title" content="FitCore - Transform Your Body">
+    <meta property="og:description" content="Join thousands who have transformed their lives through our science-backed training programs.">
+    <meta property="og:type" content="website">
+    <title>FitCore - Transform Your Body</title>
+    <link rel="canonical" href="https://fitcore.example.com">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-bg-dark: #0a0a0a;
+            --color-bg-section: #0f0f0f;
+            --color-bg-card: #141414;
+            --color-bg-card-hover: #1a1a1a;
+            --color-accent: #ff4d00;
+            --color-accent-hover: #e64500;
+            --color-accent-glow: rgba(255, 77, 0, 0.15);
+            --color-accent-glow-strong: rgba(255, 77, 0, 0.25);
+            --color-text: #ffffff;
+            --color-text-muted: #a0a0a0;
+            --color-text-dim: #666666;
+            --color-border: #2a2a2a;
+            --color-border-light: #333333;
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-card-hover: 0 16px 48px rgba(0, 0, 0, 0.5);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-bg-dark);
+            color: var(--color-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::selection { background: var(--color-accent); color: #fff; }
+
+        .section-padding { padding: 6rem 0; }
+        @media (max-width: 767.98px) { .section-padding { padding: 4rem 0; } }
+
+        .section-label {
+            display: inline-block;
+            color: var(--color-accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--color-text-muted);
+            max-width: 560px;
+            line-height: 1.7;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.35s; }
+        .reveal-delay-4 { transition-delay: 0.5s; }
+        .reveal-delay-5 { transition-delay: 0.65s; }
+        .reveal-delay-6 { transition-delay: 0.8s; }
+
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            background: var(--color-accent);
+            color: #fff;
+            padding: 10px 18px;
+            z-index: 10000;
+            transition: top 0.3s;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 0 0 10px 0;
+            font-size: 0.9rem;
+        }
+        .skip-link:focus { top: 0; outline: 3px solid #fff; outline-offset: -3px; }
+
+        /* NAVBAR */
+        .navbar {
+            padding: 1rem 0;
+            transition: var(--transition-smooth);
+            z-index: 1030;
+        }
+        .navbar.scrolled {
+            background-color: rgba(10, 10, 10, 0.96) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+            padding: 0.55rem 0;
+        }
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 1.7rem;
+            color: var(--color-text) !important;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+        .navbar-brand span { color: var(--color-accent); }
+        .navbar-brand:hover { opacity: 0.85; }
+        .navbar-toggler {
+            border: 1px solid var(--color-border);
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+        }
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.3);
+            outline: none;
+        }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        .nav-link {
+            color: var(--color-text-muted) !important;
+            font-weight: 500;
+            font-size: 0.92rem;
+            padding: 0.5rem 1.1rem !important;
+            transition: var(--transition-smooth);
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+        .nav-link:hover, .nav-link:focus { color: var(--color-text) !important; }
+        .nav-link.active { color: var(--color-accent) !important; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 1.1rem;
+            right: 1.1rem;
+            height: 2px;
+            background-color: var(--color-accent);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: var(--transition-smooth);
+        }
+        .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+        .btn-nav-cta {
+            background-color: var(--color-accent);
+            color: #ffffff !important;
+            font-weight: 600;
+            font-size: 0.88rem;
+            padding: 0.55rem 1.4rem !important;
+            border-radius: 50px;
+            margin-left: 0.5rem;
+            transition: var(--transition-smooth);
+            border: 2px solid var(--color-accent);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-nav-cta:hover {
+            background-color: transparent;
+            color: var(--color-accent) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 77, 0, 0.3);
+        }
+        .navbar-collapse {
+            background-color: var(--color-bg-card);
+            border-radius: 16px;
+            margin-top: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--color-border);
+        }
+        @media (min-width: 992px) {
+            .navbar-collapse { background: transparent; border-radius: 0; margin-top: 0; padding: 0; border: none; }
+        }
+        @media (max-width: 991.98px) {
+            .btn-nav-cta { margin-left: 0; margin-top: 0.5rem; display: block; text-align: center; }
+            .nav-link::after { left: 0; right: 0; }
+        }
+
+        /* HERO */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+            background: linear-gradient(135deg, var(--color-bg-dark) 0%, #111 50%, var(--color-bg-dark) 100%);
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, var(--color-accent-glow) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 77, 0, 0.07) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 77, 0, 0.1);
+            border: 1px solid rgba(255, 77, 0, 0.2);
+            color: var(--color-accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.45rem 1.1rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .hero-badge .pulse-dot {
+            width: 7px; height: 7px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+        .hero-title {
+            font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 1.4rem;
+        }
+        .hero-title .accent-text {
+            color: var(--color-accent);
+            position: relative;
+            display: inline-block;
+        }
+        .hero-title .accent-text::after {
+            content: '';
+            position: absolute;
+            bottom: 6px; left: 0; right: 0;
+            height: 10px;
+            background: rgba(255, 77, 0, 0.18);
+            z-index: -1;
+            border-radius: 3px;
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 1.8vw, 1.15rem);
+            color: var(--color-text-muted);
+            line-height: 1.7;
+            max-width: 520px;
+            margin-bottom: 2.2rem;
+        }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+        .btn-primary-custom {
+            background: var(--color-accent);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            border: 2px solid var(--color-accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+        .btn-primary-custom:hover {
+            background: transparent;
+            color: var(--color-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 77, 0, 0.25);
+        }
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--color-text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            border: 2px solid var(--color-border);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+        .btn-outline-custom:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+            transform: translateY(-3px);
+        }
+        .hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+        .stat-number { font-size: 2rem; font-weight: 800; line-height: 1; margin-bottom: 0.25rem; }
+        .stat-number span { color: var(--color-accent); }
+        .stat-label { font-size: 0.78rem; color: var(--color-text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; }
+
+        .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+        .hero-image-wrapper {
+            position: relative;
+            width: 100%; max-width: 480px;
+            aspect-ratio: 4/5;
+            border-radius: 24px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border: 1px solid var(--color-border);
+        }
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(10,10,10,0.85) 100%);
+            z-index: 1; pointer-events: none;
+        }
+        .hero-image-wrapper img {
+            width: 100%; height: 100%; object-fit: cover;
+            opacity: 0.8;
+            filter: grayscale(25%) contrast(1.1);
+            transition: var(--transition-smooth);
+        }
+        .hero-image-wrapper:hover img { opacity: 1; filter: grayscale(0%) contrast(1.05); }
+
+        .float-card {
+            position: absolute;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 0.9rem 1.1rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+            z-index: 3;
+            animation: float 6s ease-in-out infinite;
+        }
+        .float-card-1 { top: 8%; right: -15px; animation-delay: 0s; }
+        .float-card-2 { bottom: 12%; left: -25px; animation-delay: 3s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+        }
+        .float-card-icon {
+            width: 36px; height: 36px;
+            background: rgba(255, 77, 0, 0.1);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-accent);
+            margin-bottom: 0.4rem;
+        }
+        .float-card-text { font-size: 0.72rem; color: var(--color-text-muted); font-weight: 500; }
+        .float-card-value { font-size: 1rem; font-weight: 700; color: var(--color-text); }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem; left: 50%;
+            transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+            color: var(--color-text-muted);
+            font-size: 0.7rem; font-weight: 600;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            text-decoration: none;
+            animation: bounce 2.5s infinite;
+            z-index: 2;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        .scroll-indicator svg { width: 22px; height: 22px; stroke: var(--color-accent); }
+
+        @media (max-width: 991.98px) {
+            .hero-section { padding-top: 100px; padding-bottom: 3rem; text-align: center; }
+            .hero-subtitle { margin-left: auto; margin-right: auto; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-visual { margin-top: 3rem; max-width: 380px; margin-left: auto; margin-right: auto; }
+            .float-card, .scroll-indicator { display: none; }
+        }
+        @media (max-width: 575.98px) {
+            .hero-title { letter-spacing: -1px; }
+            .hero-stats { gap: 1.8rem; }
+            .stat-number { font-size: 1.6rem; }
+        }
+
+        /* ABOUT */
+        .about-section { background: var(--color-bg-section); position: relative; }
+        .about-section::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+        }
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+        }
+        .about-image-wrapper img {
+            width: 100%; height: auto;
+            display: block;
+            filter: grayscale(20%) contrast(1.05);
+            transition: var(--transition-smooth);
+        }
+        .about-image-wrapper:hover img { filter: grayscale(0%) contrast(1); }
+        .about-image-badge {
+            position: absolute;
+            bottom: 20px; left: 20px;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            display: flex; align-items: center; gap: 0.75rem;
+            box-shadow: var(--shadow-card);
+        }
+        .about-badge-icon {
+            width: 44px; height: 44px;
+            background: rgba(255, 77, 0, 0.12);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-accent);
+            flex-shrink: 0;
+        }
+        .about-badge-text { font-size: 0.75rem; color: var(--color-text-muted); font-weight: 500; }
+        .about-badge-value { font-size: 1.1rem; font-weight: 800; color: var(--color-text); }
+        .about-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .about-list li {
+            display: flex; align-items: flex-start; gap: 0.85rem;
+            margin-bottom: 1rem;
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+        .about-list-icon {
+            width: 24px; height: 24px;
+            background: rgba(255, 77, 0, 0.1);
+            border-radius: 6px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-accent);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* SERVICES */
+        .services-section { background: var(--color-bg-dark); }
+        .service-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2.2rem 1.8rem;
+            height: 100%;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--color-accent), transparent);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--color-border-light);
+            box-shadow: var(--shadow-card-hover);
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-icon {
+            width: 56px; height: 56px;
+            background: rgba(255, 77, 0, 0.08);
+            border: 1px solid rgba(255, 77, 0, 0.15);
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-accent);
+            margin-bottom: 1.4rem;
+            transition: var(--transition-smooth);
+        }
+        .service-card:hover .service-icon {
+            background: var(--color-accent);
+            color: #fff;
+            transform: scale(1.05);
+        }
+        .service-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--color-text);
+        }
+        .service-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            line-height: 1.65;
+            margin-bottom: 1.2rem;
+        }
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--color-accent);
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+        .service-link:hover { gap: 0.7rem; color: var(--color-accent-hover); }
+
+        /* FEATURES */
+        .features-section { background: var(--color-bg-section); position: relative; }
+        .features-section::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+        }
+        .feature-item {
+            display: flex; align-items: flex-start; gap: 1.1rem;
+            margin-bottom: 2.2rem;
+        }
+        .feature-icon-wrap {
+            width: 52px; height: 52px;
+            background: rgba(255, 77, 0, 0.08);
+            border: 1px solid rgba(255, 77, 0, 0.12);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-accent);
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+        .feature-item:hover .feature-icon-wrap {
+            background: var(--color-accent);
+            color: #fff;
+            transform: rotate(-5deg) scale(1.05);
+        }
+        .feature-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--color-text); }
+        .feature-desc { font-size: 0.9rem; color: var(--color-text-muted); line-height: 1.6; }
+        .features-image-wrap {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+        }
+        .features-image-wrap img {
+            width: 100%; height: auto; display: block;
+            filter: grayscale(15%) contrast(1.05);
+            transition: var(--transition-smooth);
+        }
+        .features-image-wrap:hover img { filter: grayscale(0%) contrast(1); }
+        .features-image-wrap::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(45deg, rgba(255,77,0,0.08), transparent 60%);
+            pointer-events: none;
+        }
+
+        /* PRICING */
+        .pricing-section { background: var(--color-bg-dark); }
+        .pricing-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            height: 100%;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-card.popular {
+            border-color: rgba(255, 77, 0, 0.35);
+            box-shadow: 0 0 40px rgba(255, 77, 0, 0.08);
+        }
+        .pricing-card.popular::before {
+            content: 'MOST POPULAR';
+            position: absolute; top: 0; right: 0;
+            background: var(--color-accent);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 0.35rem 0.9rem;
+            border-radius: 0 0 0 12px;
+        }
+        .pricing-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--color-border-light);
+            box-shadow: var(--shadow-card-hover);
+        }
+        .pricing-card.popular:hover { border-color: rgba(255, 77, 0, 0.5); }
+        .pricing-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 0.3rem;
+        }
+        .pricing-desc {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+        }
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--color-text);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+            letter-spacing: -1px;
+        }
+        .pricing-price span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+        }
+        .pricing-period {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.8rem;
+        }
+        .pricing-divider {
+            height: 1px;
+            background: var(--color-border);
+            margin-bottom: 1.5rem;
+        }
+        .pricing-features { list-style: none; padding: 0; margin: 0 0 2rem; }
+        .pricing-features li {
+            display: flex; align-items: center; gap: 0.7rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+        .pricing-features li.included { color: var(--color-text); }
+        .pricing-features li .check-icon {
+            width: 20px; height: 20px;
+            background: rgba(255, 77, 0, 0.12);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-accent);
+            flex-shrink: 0;
+        }
+        .pricing-features li .x-icon {
+            width: 20px; height: 20px;
+            background: rgba(160, 160, 160, 0.08);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-text-dim);
+            flex-shrink: 0;
+        }
+        .btn-pricing {
+            display: block; width: 100%;
+            text-align: center;
+            padding: 0.85rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            border: 2px solid var(--color-border);
+            color: var(--color-text);
+            background: transparent;
+            cursor: pointer;
+        }
+        .btn-pricing:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+        .btn-pricing-primary {
+            display: block; width: 100%;
+            text-align: center;
+            padding: 0.85rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            border: 2px solid var(--color-accent);
+            background: var(--color-accent);
+            color: #fff;
+            cursor: pointer;
+        }
+        .btn-pricing-primary:hover {
+            background: transparent;
+            color: var(--color-accent);
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-section { background: var(--color-bg-section); position: relative; }
+        .testimonials-section::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+        }
+        .testimonial-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2rem;
+            height: 100%;
+            transition: var(--transition-smooth);
+        }
+        .testimonial-card:hover {
+            border-color: var(--color-border-light);
+            transform: translateY(-4px);
+        }
+        .testimonial-stars {
+            display: flex; gap: 0.25rem;
+            margin-bottom: 1.2rem;
+            color: #f5a623;
+        }
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        .testimonial-author {
+            display: flex; align-items: center; gap: 0.9rem;
+        }
+        .testimonial-avatar {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--color-border);
+        }
+        .testimonial-name { font-size: 0.95rem; font-weight: 700; color: var(--color-text); margin-bottom: 0.1rem; }
+        .testimonial-role { font-size: 0.8rem; color: var(--color-text-muted); }
+        .testimonial-nav {
+            display: flex; justify-content: center; gap: 0.6rem;
+            margin-top: 2.5rem;
+        }
+        .testimonial-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            border: 2px solid var(--color-border);
+            background: transparent;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            padding: 0;
+        }
+        .testimonial-dot.active {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+            width: 28px;
+            border-radius: 5px;
+        }
+        .testimonial-dot:hover { border-color: var(--color-accent); }
+        .testimonial-dot:focus { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+        /* CONTACT */
+        .contact-section { background: var(--color-bg-dark); }
+        .contact-form-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+        }
+        .form-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.5rem;
+        }
+        .form-control, .form-select {
+            background: var(--color-bg-dark);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 0.85rem 1.1rem;
+            color: var(--color-text);
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+        .form-control:focus, .form-select:focus {
+            background: var(--color-bg-dark);
+            border-color: var(--color-accent);
+            color: var(--color-text);
+            box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.15);
+            outline: none;
+        }
+        .form-control::placeholder { color: var(--color-text-dim); }
+        textarea.form-control { resize: vertical; min-height: 140px; }
+        .btn-submit {
+            background: var(--color-accent);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            border: 2px solid var(--color-accent);
+            width: 100%;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+        .btn-submit:hover {
+            background: transparent;
+            color: var(--color-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 77, 0, 0.2);
+        }
+        .contact-info-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex; align-items: flex-start; gap: 1rem;
+            margin-bottom: 1rem;
+            transition: var(--transition-smooth);
+        }
+        .contact-info-card:hover {
+            border-color: var(--color-border-light);
+            transform: translateX(4px);
+        }
+        .contact-info-icon {
+            width: 48px; height: 48px;
+            background: rgba(255, 77, 0, 0.08);
+            border: 1px solid rgba(255, 77, 0, 0.12);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-accent);
+            flex-shrink: 0;
+        }
+        .contact-info-title { font-size: 0.95rem; font-weight: 700; color: var(--color-text); margin-bottom: 0.2rem; }
+        .contact-info-text { font-size: 0.88rem; color: var(--color-text-muted); line-height: 1.5; margin: 0; }
+        .contact-info-text a { color: var(--color-text-muted); text-decoration: none; transition: var(--transition-smooth); }
+        .contact-info-text a:hover { color: var(--color-accent); }
+
+        /* FOOTER */
+        .footer-section {
+            background: var(--color-bg-section);
+            border-top: 1px solid var(--color-border);
+            padding: 5rem 0 0;
+        }
+        .footer-brand {
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: var(--color-text);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .footer-brand span { color: var(--color-accent); }
+        .footer-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+            max-width: 300px;
+            margin-bottom: 1.5rem;
+        }
+        .footer-social {
+            display: flex; gap: 0.7rem;
+        }
+        .footer-social a {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--color-border);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+        .footer-social a:hover {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        .footer-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-text);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+        }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 0.7rem; }
+        .footer-links a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+        .footer-links a:hover { color: var(--color-accent); transform: translateX(4px); }
+        .footer-newsletter {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .footer-newsletter input {
+            flex: 1;
+            background: var(--color-bg-dark);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 0.7rem 1rem;
+            color: var(--color-text);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+        .footer-newsletter input:focus {
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.12);
+        }
+        .footer-newsletter input::placeholder { color: var(--color-text-dim); }
+        .footer-newsletter button {
+            background: var(--color-accent);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 0 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .footer-newsletter button:hover { background: var(--color-accent-hover); }
+        .footer-bottom {
+            margin-top: 4rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin: 0;
+        }
+        .footer-legal {
+            display: flex; gap: 1.5rem;
+        }
+        .footer-legal a {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+        .footer-legal a:hover { color: var(--color-accent); }
+        @media (max-width: 767.98px) {
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .footer-legal { justify-content: center; }
+        }
+
+        /* BACK TO TOP */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem; right: 2rem;
+            width: 48px; height: 48px;
+            background: var(--color-accent);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+            z-index: 999;
+            box-shadow: 0 8px 25px rgba(255, 77, 0, 0.3);
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(255, 77, 0, 0.4);
+        }
+        .back-to-top:focus {
+            outline: 3px solid #fff;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="#home" aria-label="FitCore Home">Fit<span>Core</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="#home" aria-current="page">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item"><a href="#contact" class="btn-nav-cta">Get Started</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="main-content">
+
+        <!-- ==================== HERO ==================== -->
+        <section class="hero-section" id="home" aria-label="Hero section">
+            <div class="hero-grid"></div>
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 hero-content">
+                        <div class="hero-badge reveal reveal-delay-1">
+                            <span class="pulse-dot" aria-hidden="true"></span>
+                            #1 Fitness Studio in Town
+                        </div>
+                        <h1 class="hero-title reveal reveal-delay-2">
+                            Build Your <span class="accent-text">Dream Body</span> With Expert Trainers
+                        </h1>
+                        <p class="hero-subtitle reveal reveal-delay-3">
+                            Join thousands who have transformed their lives through our science-backed training programs, personalized nutrition plans, and world-class coaching.
+                        </p>
+                        <div class="hero-buttons reveal reveal-delay-4">
+                            <a href="#pricing" class="btn-primary-custom">
+                                Start Your Journey
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                            <a href="#about" class="btn-outline-custom">
+                                Learn More
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            </a>
+                        </div>
+                        <div class="hero-stats reveal reveal-delay-5">
+                            <div class="stat-item">
+                                <div class="stat-number">10<span>k+</span></div>
+                                <div class="stat-label">Members</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">50<span>+</span></div>
+                                <div class="stat-label">Trainers</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">98<span>%</span></div>
+                                <div class="stat-label">Success Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 hero-visual">
+                        <div class="hero-image-wrapper reveal reveal-delay-3">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=750&fit=crop&q=80"
+                                 alt="Athletic person training with dumbbells in a modern gym" loading="eager">
+                        </div>
+                        <div class="float-card float-card-1 reveal reveal-delay-5" aria-hidden="true">
+                            <div class="float-card-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                            </div>
+                            <div class="float-card-text">Calories Burned</div>
+                            <div class="float-card-value">850 kcal</div>
+                        </div>
+                        <div class="float-card float-card-2 reveal reveal-delay-5" aria-hidden="true">
+                            <div class="float-card-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <div class="float-card-text">Programs</div>
+                            <div class="float-card-value">120+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+                <span>Scroll</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </a>
+        </section>
+
+        <!-- ==================== ABOUT ==================== -->
+        <section class="about-section section-padding" id="about" aria-labelledby="about-heading">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="about-image-wrapper reveal">
+                            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&h=900&fit=crop&q=80"
+                                 alt="Personal trainer coaching a client during a workout session" loading="lazy">
+                            <div class="about-image-badge">
+                                <div class="about-badge-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="about-badge-text">Years Experience</div>
+                                    <div class="about-badge-value">15+ Years</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <span class="section-label reveal">About Us</span>
+                        <h2 class="section-title reveal reveal-delay-1" id="about-heading">
+                            We Help You Build a <span style="color:var(--color-accent)">Healthier</span> & Stronger Life
+                        </h2>
+                        <p class="section-subtitle reveal reveal-delay-2" style="max-width:100%">
+                            Founded in 2009, FitCore has grown from a small local gym into one of the most trusted fitness communities. Our mission is simple: make world-class fitness accessible to everyone.
+                        </p>
+                        <ul class="about-list reveal reveal-delay-3">
+                            <li>
+                                <span class="about-list-icon" aria-hidden="true">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+                                </span>
+                                Certified personal trainers with specialized expertise
+                            </li>
+                            <li>
+                                <span class="about-list-icon" aria-hidden="true">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+                                </span>
+                                State-of-the-art equipment and modern facilities
+                            </li>
+                            <li>
+                                <span class="about-list-icon" aria-hidden="true">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+                                </span>
+                                Customized nutrition and recovery plans
+                            </li>
+                            <li>
+                                <span class="about-list-icon" aria-hidden="true">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+                                </span>
+                                24/7 access with smart entry system
+                            </li>
+                        </ul>
+                        <div class="mt-4 reveal reveal-delay-4">
+                            <a href="#contact" class="btn-primary-custom">
+                                Join Our Community
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SERVICES ==================== -->
+        <section class="services-section section-padding" id="services" aria-labelledby="services-heading">
+            <div class="container">
+                <div class="row justify-content-center text-center mb-5">
+                    <div class="col-lg-7">
+                        <span class="section-label reveal">Our Services</span>
+                        <h2 class="section-title reveal reveal-delay-1" id="services-heading">
+                            What We <span style="color:var(--color-accent)">Offer</span>
+                        </h2>
+                        <p class="section-subtitle mx-auto reveal reveal-delay-2">
+                            From one-on-one coaching to group classes, we provide everything you need to reach your fitness goals.
+                        </p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-card reveal reveal-delay-1">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M6 20v-2a6 6 0 1 1 12 0v2"/><path d="M12 12V4"/></svg>
+                            </div>
+                            <h3 class="service-title">Personal Training</h3>
+                            <p class="service-desc">One-on-one sessions tailored to your goals, body type, and schedule. Get undivided attention from elite certified trainers.</p>
+                            <a href="#contact" class="service-link">
+                                Learn More
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-card reveal reveal-delay-2">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <h3 class="service-title">Group Classes</h3>
+                            <p class="service-desc">High-energy group workouts from HIIT to yoga. Train alongside motivated peers and push each other to new heights.</p>
+                            <a href="#contact" class="service-link">
+                                Learn More
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-card reveal reveal-delay-3">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <h3 class="service-title">Nutrition Coaching</h3>
+                            <p class="service-desc">Custom meal plans and macro tracking designed by registered dietitians. Fuel your body for peak performance.</p>
+                            <a href="#contact" class="service-link">
+                                Learn More
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-card reveal reveal-delay-1">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h10"/><path d="M9 4v16"/><path d="m3 9 3 3-3 3"/><path d="M14 8V4h8v4"/><path d="M14 12h8"/><path d="M14 16h8"/><path d="M14 20h8"/></svg>
+                            </div>
+                            <h3 class="service-title">Strength & Conditioning</h3>
+                            <p class="service-desc">Build raw power and functional strength with progressive overload programs designed by strength coaches.</p>
+                            <a href="#contact" class="service-link">
+                                Learn More
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-card reveal reveal-delay-2">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+                            </div>
+                            <h3 class="service-title">Online Coaching</h3>
+                            <p class="service-desc">Train anywhere with our app-based programs. Get daily workouts, video feedback, and direct messaging with your coach.</p>
+                            <a href="#contact" class="service-link">
+                                Learn More
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-card reveal reveal-delay-3">
+                            <div class="service-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                            </div>
+                            <h3 class="service-title">Recovery & Wellness</h3>
+                            <p class="service-desc">Massage therapy, cryotherapy, sauna, and stretching sessions to speed recovery and prevent injury.</p>
+                            <a href="#contact" class="service-link">
+                                Learn More
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FEATURES ==================== -->
+        <section class="features-section section-padding" id="features" aria-labelledby="features-heading">
+            <div class="container">
+                <div class="row justify-content-center text-center mb-5">
+                    <div class="col-lg-7">
+                        <span class="section-label reveal">Why Choose Us</span>
+                        <h2 class="section-title reveal reveal-delay-1" id="features-heading">
+                            Built for <span style="color:var(--color-accent)">Serious</span> Results
+                        </h2>
+                        <p class="section-subtitle mx-auto reveal reveal-delay-2">
+                            Every detail of FitCore is designed to maximize your progress and keep you motivated.
+                        </p>
+                    </div>
+                </div>
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-5 order-lg-2">
+                        <div class="features-image-wrap reveal">
+                            <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=700&h=850&fit=crop&q=80"
+                                 alt="Modern gym interior with premium equipment and open space" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="col-lg-7 order-lg-1">
+                        <div class="feature-item reveal reveal-delay-1">
+                            <div class="feature-icon-wrap" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="feature-title">Personalized Workout Plans</h3>
+                                <p class="feature-desc">AI-assisted program design that adapts to your progress, ensuring you never plateau and always train at the optimal intensity.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item reveal reveal-delay-2">
+                            <div class="feature-icon-wrap" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="feature-title">Real-Time Progress Tracking</h3>
+                                <p class="feature-desc">Monitor every rep, set, and calorie through our mobile app. Visual dashboards show your strength gains and body composition changes.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item reveal reveal-delay-3">
+                            <div class="feature-icon-wrap" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="feature-title">Supportive Community</h3>
+                                <p class="feature-desc">Join challenges, share wins, and find accountability partners. Our members push each other to be better every single day.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item reveal reveal-delay-4">
+                            <div class="feature-icon-wrap" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="feature-title">Flexible Scheduling</h3>
+                                <p class="feature-desc">Book sessions 24/7 through our app. Early morning or late night, we fit your workout into your life, not the other way around.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PRICING ==================== -->
+        <section class="pricing-section section-padding" id="pricing" aria-labelledby="pricing-heading">
+            <div class="container">
+                <div class="row justify-content-center text-center mb-5">
+                    <div class="col-lg-7">
+                        <span class="section-label reveal">Pricing Plans</span>
+                        <h2 class="section-title reveal reveal-delay-1" id="pricing-heading">
+                            Simple, Transparent <span style="color:var(--color-accent)">Pricing</span>
+                        </h2>
+                        <p class="section-subtitle mx-auto reveal reveal-delay-2">
+                            No hidden fees. Choose the plan that fits your goals and upgrade or cancel anytime.
+                        </p>
+                    </div>
+                </div>
+                <div class="row g-4 justify-content-center">
+                    <!-- Starter -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="pricing-card reveal reveal-delay-1">
+                            <div class="pricing-name">Starter</div>
+                            <div class="pricing-desc">Perfect for beginners getting started.</div>
+                            <div class="pricing-price">$29<span>/mo</span></div>
+                            <div class="pricing-period">Billed monthly</div>
+                            <div class="pricing-divider"></div>
+                            <ul class="pricing-features">
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    Gym access (6am - 10pm)
+                                </li>
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    Basic equipment usage
+                                </li>
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    Locker room access
+                                </li>
+                                <li>
+                                    <span class="x-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+                                    Personal training
+                                </li>
+                                <li>
+                                    <span class="x-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+                                    Nutrition coaching
+                                </li>
+                                <li>
+                                    <span class="x-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+                                    Group classes
+                                </li>
+                            </ul>
+                            <a href="#contact" class="btn-pricing">Get Started</a>
+                        </div>
+                    </div>
+                    <!-- Pro (Popular) -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="pricing-card popular reveal reveal-delay-2">
+                            <div class="pricing-name">Pro</div>
+                            <div class="pricing-desc">Best value for committed athletes.</div>
+                            <div class="pricing-price">$79<span>/mo</span></div>
+                            <div class="pricing-period">Billed monthly</div>
+                            <div class="pricing-divider"></div>
+                            <ul class="pricing-features">
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    24/7 gym access
+                                </li>
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    All equipment & zones
+                                </li>
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    4 personal training sessions
+                                </li>
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    Unlimited group classes
+                                </li>
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    Nutrition plan
+                                </li>
+                                <li>
+                                    <span class="x-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+                                    Recovery suite access
+                                </li>
+                            </ul>
+                            <a href="#contact" class="btn-pricing-primary">Get Started</a>
+                        </div>
+                    </div>
+                    <!-- Elite -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="pricing-card reveal reveal-delay-3">
+                            <div class="pricing-name">Elite</div>
+                            <div class="pricing-desc">The complete transformation package.</div>
+                            <div class="pricing-price">$149<span>/mo</span></div>
+                            <div class="pricing-period">Billed monthly</div>
+                            <div class="pricing-divider"></div>
+                            <ul class="pricing-features">
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    Everything in Pro
+                                </li>
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    12 personal training sessions
+                                </li>
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    1-on-1 nutrition coaching
+                                </li>
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    Recovery suite (sauna, cryo)
+                                </li>
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    Body composition scans
+                                </li>
+                                <li class="included">
+                                    <span class="check-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                    Priority booking
+                                </li>
+                            </ul>
+                            <a href="#contact" class="btn-pricing">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TESTIMONIALS ==================== -->
+        <section class="testimonials-section section-padding" id="testimonials" aria-labelledby="testimonials-heading">
+            <div class="container">
+                <div class="row justify-content-center text-center mb-5">
+                    <div class="col-lg-7">
+                        <span class="section-label reveal">Testimonials</span>
+                        <h2 class="section-title reveal reveal-delay-1" id="testimonials-heading">
+                            What Our <span style="color:var(--color-accent)">Members</span> Say
+                        </h2>
+                        <p class="section-subtitle mx-auto reveal reveal-delay-2">
+                            Real stories from real people who changed their lives at FitCore.
+                        </p>
+                    </div>
+                </div>
+                <div class="row g-4" id="testimonial-container">
+                    <div class="col-md-6 col-lg-4 testimonial-slide" data-index="0">
+                        <div class="testimonial-card reveal reveal-delay-1">
+                            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <p class="testimonial-text">"I lost 30 pounds in 4 months thanks to the personalized plan my trainer created. The accountability and community here is unmatched. I actually look forward to every workout."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&q=80" alt="Sarah Mitchell portrait" class="testimonial-avatar" loading="lazy">
+                                <div>
+                                    <div class="testimonial-name">Sarah Mitchell</div>
+                                    <div class="testimonial-role">Member since 2022</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 testimonial-slide" data-index="1">
+                        <div class="testimonial-card reveal reveal-delay-2">
+                            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <p class="testimonial-text">"As a former college athlete, I needed a place that could keep up with my intensity. FitCore's strength coaches know exactly how to push me while keeping my joints healthy."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&q=80" alt="Marcus Chen portrait" class="testimonial-avatar" loading="lazy">
+                                <div>
+                                    <div class="testimonial-name">Marcus Chen</div>
+                                    <div class="testimonial-role">Member since 2021</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 testimonial-slide" data-index="2">
+                        <div class="testimonial-card reveal reveal-delay-3">
+                            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <p class="testimonial-text">"The nutrition coaching changed everything for me. I finally understand how to eat for my goals without feeling deprived. Down 45 pounds and counting!"</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&q=80" alt="Emily Rodriguez portrait" class="testimonial-avatar" loading="lazy">
+                                <div>
+                                    <div class="testimonial-name">Emily Rodriguez</div>
+                                    <div class="testimonial-role">Member since 2023</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-nav" role="tablist" aria-label="Testimonial navigation">
+                    <button class="testimonial-dot active" data-slide="0" role="tab" aria-selected="true" aria-label="Testimonial set 1"></button>
+                    <button class="testimonial-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Testimonial set 2"></button>
+                    <button class="testimonial-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Testimonial set 3"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT ==================== -->
+        <section class="contact-section section-padding" id="contact" aria-labelledby="contact-heading">
+            <div class="container">
+                <div class="row justify-content-center text-center mb-5">
+                    <div class="col-lg-7">
+                        <span class="section-label reveal">Get In Touch</span>
+                        <h2 class="section-title reveal reveal-delay-1" id="contact-heading">
+                            Start Your <span style="color:var(--color-accent)">Transformation</span> Today
+                        </h2>
+                        <p class="section-subtitle mx-auto reveal reveal-delay-2">
+                            Ready to take the first step? Fill out the form and our team will reach out within 24 hours.
+                        </p>
+                    </div>
+                </div>
+                <div class="row g-5">
+                    <div class="col-lg-7">
+                        <div class="contact-form-card reveal reveal-delay-1">
+                            <form id="contactForm" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="contactName" class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" id="contactName" placeholder="John Doe" required aria-required="true">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="contactEmail" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="contactEmail" placeholder="john@example.com" required aria-required="true">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="contactPhone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="contactPhone" placeholder="+1 (555) 000-0000">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="contactPlan" class="form-label">Interested Plan</label>
+                                        <select class="form-select" id="contactPlan" aria-label="Select a plan">
+                                            <option value="" selected disabled>Select a plan</option>
+                                            <option value="starter">Starter - $29/mo</option>
+                                            <option value="pro">Pro - $79/mo</option>
+                                            <option value="elite">Elite - $149/mo</option>
+                                            <option value="not-sure">Not sure yet</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="contactMessage" class="form-label">Your Message</label>
+                                        <textarea class="form-control" id="contactMessage" placeholder="Tell us about your fitness goals..."></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn-submit">
+                                            Send Message
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:6px"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="reveal reveal-delay-2">
+                            <div class="contact-info-card">
+                                <div class="contact-info-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                                <div>
+                                    <div class="contact-info-title">Visit Us</div>
+                                    <p class="contact-info-text">742 Fitness Avenue, Suite 100<br>Los Angeles, CA 90001</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="reveal reveal-delay-3">
+                            <div class="contact-info-card">
+                                <div class="contact-info-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="contact-info-title">Call Us</div>
+                                    <p class="contact-info-text"><a href="tel:+15551234567">+1 (555) 123-4567</a><br>Mon - Sat: 6am - 10pm</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="reveal reveal-delay-4">
+                            <div class="contact-info-card">
+                                <div class="contact-info-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                </div>
+                                <div>
+                                    <div class="contact-info-title">Email Us</div>
+                                    <p class="contact-info-text"><a href="mailto:hello@fitcore.com">hello@fitcore.com</a><br>We reply within 24 hours</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer-section" role="contentinfo">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-6">
+                    <a href="#home" class="footer-brand" aria-label="FitCore Home">Fit<span>Core</span></a>
+                    <p class="footer-desc">Empowering you to build a stronger, healthier, and more confident version of yourself through expert coaching and community support.</p>
+                    <div class="footer-social" aria-label="Social media links">
+                        <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                        <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                        <a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+                        <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="footer-title">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">Personal Training</a></li>
+                        <li><a href="#services">Group Classes</a></li>
+                        <li><a href="#services">Nutrition Coaching</a></li>
+                        <li><a href="#services">Online Coaching</a></li>
+                        <li><a href="#services">Recovery & Wellness</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="footer-title">Newsletter</h3>
+                    <p class="footer-desc" style="max-width:100%; font-size:0.88rem;">Subscribe for workout tips, nutrition advice, and exclusive member offers.</p>
+                    <form class="footer-newsletter" id="newsletterForm">
+                        <input type="email" placeholder="Your email" aria-label="Email for newsletter" required>
+                        <button type="submit" aria-label="Subscribe to newsletter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 FitCore. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ============================================
+            // NAVBAR SCROLL EFFECT
+            // ============================================
+            const navbar = document.getElementById('mainNav');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+
+            function handleScroll() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+
+            let ticking = false;
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    window.requestAnimationFrame(function() {
+                        handleScroll();
+                        updateActiveNav();
+                        handleBackToTop();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+            handleScroll();
+
+            // ============================================
+            // ACTIVE NAV LINK ON SCROLL (ScrollSpy)
+            // ============================================
+            function updateActiveNav() {
+                const scrollPos = window.scrollY + 150;
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            link.removeAttribute('aria-current');
+                            if (link.getAttribute('href') === '#' + sectionId) {
+                                link.classList.add('active');
+                                link.setAttribute('aria-current', 'page');
+                            }
+                        });
+                    }
+                });
+            }
+
+            // ============================================
+            // SMOOTH SCROLL
+            // ============================================
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        const navbarCollapse = document.getElementById('navbarNav');
+                        const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                        if (bsCollapse) bsCollapse.hide();
+
+                        const navHeight = navbar.offsetHeight;
+                        window.scrollTo({
+                            top: targetElement.offsetTop - navHeight,
+                            behavior: 'smooth'
+                        });
+                        targetElement.setAttribute('tabindex', '-1');
+                        targetElement.focus({ preventScroll: true });
+                    }
+                });
+            });
+
+            // ============================================
+            // KEYBOARD NAVIGATION
+            // ============================================
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const navbarCollapse = document.getElementById('navbarNav');
+                    const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                    if (bsCollapse && navbarCollapse.classList.contains('show')) {
+                        bsCollapse.hide();
+                        document.querySelector('.navbar-toggler').focus();
+                    }
+                }
+            });
+
+            // ============================================
+            // REVEAL ANIMATIONS (IntersectionObserver)
+            // ============================================
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Trigger hero animations on load
+            window.addEventListener('DOMContentLoaded', () => {
+                document.querySelectorAll('.hero-section .reveal').forEach(el => {
+                    setTimeout(() => el.classList.add('active'), 100);
+                });
+            });
+
+            // ============================================
+            // BACK TO TOP
+            // ============================================
+            const backToTopBtn = document.getElementById('backToTop');
+            function handleBackToTop() {
+                if (window.scrollY > 600) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            }
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ============================================
+            // CONTACT FORM HANDLING
+            // ============================================
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const btn = this.querySelector('.btn-submit');
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = 'Message Sent!';
+                    btn.style.background = '#22c55e';
+                    btn.style.borderColor = '#22c55e';
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.style.background = '';
+                        btn.style.borderColor = '';
+                        this.reset();
+                    }, 3000);
+                });
+            }
+
+            // ============================================
+            // NEWSLETTER FORM HANDLING
+            // ============================================
+            const newsletterForm = document.getElementById('newsletterForm');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const btn = this.querySelector('button');
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>';
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        this.reset();
+                    }, 2500);
+                });
+            }
+
+            // ============================================
+            // TESTIMONIAL DOT NAVIGATION
+            // ============================================
+            const dots = document.querySelectorAll('.testimonial-dot');
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    dots.forEach(d => {
+                        d.classList.remove('active');
+                        d.setAttribute('aria-selected', 'false');
+                    });
+                    this.classList.add('active');
+                    this.setAttribute('aria-selected', 'true');
+                });
+            });
+
+        })();
+    </script>
+</body>
+</html>
